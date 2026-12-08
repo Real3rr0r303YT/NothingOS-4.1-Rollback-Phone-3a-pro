@@ -6,162 +6,150 @@
   <title>Nothing OS 4.1 Rollback - Nothing Phone (3a)</title>
   <style>
     :root {
-      --bg-color: #0a0a0a;
-      --card-bg: #141414;
-      --text-main: #f0f0f0;
-      --text-muted: #888888;
+      --bg: #0b0b0c;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-strong: rgba(255, 255, 255, 0.07);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-muted: #6e6e73;
       --accent: #d71921;
-      --border: #222222;
-      --font-mono: 'Courier New', Courier, monospace;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       line-height: 1.6;
-      padding: 2rem 1rem;
+      padding: 48px 20px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
+    .container { max-width: 720px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-      border-bottom: 1px dashed var(--border);
-      padding-bottom: 2rem;
-    }
+    header { margin-bottom: 32px; }
 
     h1 {
-      font-family: var(--font-mono);
-      font-size: 2.2rem;
-      letter-spacing: -1px;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      font-size: 36px;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
     }
 
-    .subtitle {
+    .subtitle { color: var(--text-secondary); font-size: 17px; }
+    .subtitle strong { color: var(--text); font-weight: 500; }
+
+    .license-badge {
+      display: inline-block;
+      margin-top: 12px;
       color: var(--text-muted);
-      font-size: 1rem;
+      font-family: var(--mono);
+      font-size: 12px;
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      backdrop-filter: saturate(140%) blur(12px);
     }
 
-    .download-section {
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      background: linear-gradient(180deg, rgba(215,25,33,0.05) 0%, rgba(20,20,20,1) 100%);
-      border: 1px solid #2a1517;
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
     }
+
+    .muted { color: var(--text-secondary); font-size: 15px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      background: var(--text-main);
-      color: var(--bg-color);
-      padding: 0.85rem 1.8rem;
-      font-family: var(--font-mono);
-      font-weight: bold;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 15px;
+      font-weight: 500;
       text-decoration: none;
-      border-radius: 4px;
-      transition: all 0.2s ease;
-      font-size: 1rem;
-      margin-top: 1rem;
+      transition: background-color 150ms var(--ease), transform 150ms var(--ease);
     }
+    .btn:hover { background: #ffffff; }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-    .btn:hover {
-      background: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    .btn-secondary {
+      background: var(--surface-strong);
+      color: var(--text);
+      border: 1px solid var(--hairline);
     }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.11); }
 
-    .btn-coffee {
-      background: #FFDD00;
-      color: #000000;
-    }
-
-    .btn-coffee:hover {
-      background: #ffe536;
-      box-shadow: 0 4px 15px rgba(255, 221, 0, 0.2);
-    }
+    .btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; fill: none; }
 
     .warning-box {
-      border-left: 4px solid var(--accent);
-      background: #180c0d;
-      padding: 1rem;
-      border-radius: 0 4px 4px 0;
-      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid rgba(215, 25, 33, 0.35);
+      background: rgba(215, 25, 33, 0.06);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+    .warning-box strong { color: var(--text); font-weight: 600; }
+    .warning-dot {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
-    .warning-box strong {
-      color: var(--accent);
-    }
-
-    h2 {
-      font-family: var(--font-mono);
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-    }
-
-    ol {
-      padding-left: 1.2rem;
-    }
-
-    li {
-      margin-bottom: 0.8rem;
-    }
+    ol { padding-left: 20px; }
+    ol > li { margin-bottom: 12px; color: var(--text-secondary); }
+    ol > li > strong { color: var(--text); font-weight: 500; }
+    ul { padding-left: 20px; margin-top: 8px; }
+    ul li { margin-bottom: 8px; }
+    .label { color: var(--text); font-weight: 500; }
 
     code {
-      background: #000;
-      color: #00ff66;
-      font-family: var(--font-mono);
-      padding: 0.2rem 0.4rem;
-      border-radius: 4px;
-      font-size: 0.9rem;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface-strong);
+      border: 1px solid var(--hairline);
+      padding: 1px 6px;
+      border-radius: 6px;
     }
 
     footer {
-      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
       color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-top: 3rem;
-      border-top: 1px dashed var(--border);
-      padding-top: 1.5rem;
+      font-size: 13px;
     }
 
-    .support-section {
-      text-align: center;
-      margin-top: 1.5rem;
-    }
-
-    .license-badge {
-      display: inline-block;
-      background: #222;
-      color: #aaa;
-      padding: 0.2rem 0.6rem;
-      font-size: 0.75rem;
-      border-radius: 3px;
-      font-family: var(--font-mono);
-      margin-top: 0.5rem;
+    @media (max-width: 560px) {
+      body { padding: 32px 16px; }
+      h1 { font-size: 28px; }
     }
   </style>
 </head>
@@ -170,49 +158,47 @@
   <div class="container">
     <header>
       <h1>Nothing OS 4.1 Rollback</h1>
-      <p class="subtitle">Official Downgrade & Stock Firmware Package for <strong>Nothing Phone (3a)</strong></p>
-      <span class="license-badge">License: GPL-3.0 Open Source</span>
+      <p class="subtitle">Stock firmware downgrade package for <strong>Nothing Phone (3a)</strong></p>
+      <span class="license-badge">GPL-3.0</span>
     </header>
 
-    <div class="warning-box">
-      <strong>⚠️ IMPORTANT WARNING:</strong> Returning to stock firmware using the rollback script will <strong>COMPLETELY WIPE ALL DATA</strong> on your device. Ensure you have backed up all important files before proceeding.
+    <div class="warning-box" role="note">
+      <span class="warning-dot" aria-hidden="true"></span>
+      <p><strong>Back up first.</strong> The rollback script returns the phone to stock firmware and erases all data on the device.</p>
     </div>
 
-    <div class="card download-section">
-      <h2>Download Rollback Package (~6GB)</h2>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">The package is split into multiple parts due to file size limits. Download all parts from our official release page.</p>
-      <a href="https://github.com/Real3rr0r303YT/NothingOS-4.1-Rollback-Phone-3a-pro/releases/tag/v4.1" target="_blank" class="btn">
-        📦 Go to GitHub Releases (All Parts)
+    <div class="card">
+      <h2>Download the rollback package (~6 GB)</h2>
+      <p class="muted">The package is split into several parts because of file size limits. Download every part from the GitHub release page.</p>
+      <a href="https://github.com/Real3rr0r303YT/NothingOS-4.1-Rollback-Phone-3a-pro/releases/tag/v4.1" target="_blank" rel="noopener" class="btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        Open GitHub Releases
       </a>
     </div>
 
     <div class="card">
-      <h2>🚀 Installation & Extraction Guide</h2>
+      <h2>Install and extract</h2>
       <ol>
-        <li><strong>Download All Parts:</strong> Go to the Release page above and download all split archive parts into the same folder on your device.</li>
-        <li><strong>Extract with ZArchiver / 7-Zip:</strong> 
+        <li><strong>Download all parts.</strong> Save every split archive part from the release page into the same folder.</li>
+        <li><strong>Extract with ZArchiver or 7-Zip.</strong>
           <ul>
-            <li><em>On Android (ZArchiver):</em> Open ZArchiver, select the first part of the archive (e.g. <code>.zip</code> or <code>.z01</code> / <code>.001</code>), tap it, and select <strong>"Extract here"</strong>. The app automatically detects all parts and merges them.</li>
-            <li><em>On PC (7-Zip / WinRAR):</em> Keep all parts in one folder, right-click the main file, and select 7-Zip -> <strong>Extract Here</strong>.</li>
+            <li><span class="label">Android (ZArchiver):</span> open the first part of the archive (for example <code>.zip</code>, <code>.z01</code> or <code>.001</code>) and choose <strong>Extract here</strong>. ZArchiver finds and merges the other parts.</li>
+            <li><span class="label">PC (7-Zip or WinRAR):</span> keep all parts in one folder, right-click the main file and choose 7-Zip &rarr; <strong>Extract Here</strong>.</li>
           </ul>
         </li>
-        <li><strong>Boot into Fastboot:</strong> Turn off your phone, then hold <code>Volume Down + Power</code> until the Fastboot screen appears.</li>
-        <li><strong>Connect & Flash:</strong> Plug your phone into your PC, open the extracted folder, and execute <strong><code>flash_all.bat</code></strong>. Your device will flash and reboot into Nothing OS 4.1.</li>
+        <li><strong>Boot into Fastboot.</strong> Turn the phone off, then hold <code>Volume Down + Power</code> until the Fastboot screen appears.</li>
+        <li><strong>Connect and flash.</strong> Plug the phone into your PC, open the extracted folder and run <code>flash_all.bat</code>. The phone flashes and reboots into Nothing OS 4.1.</li>
       </ol>
     </div>
 
-    <div class="card support-section">
-      <h2>☕ Support the Project</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem;">
-        If this rollback package helped you restore your phone, consider supporting the development!
-      </p>
-      <a href="https://buymeacoffee.com/3rr0r303YT" target="_blank" class="btn btn-coffee">
-        💛 Buy Me a Coffee
-      </a>
+    <div class="card">
+      <h2>Support the project</h2>
+      <p class="muted">If this package helped you restore your phone, you can support further work.</p>
+      <a href="https://buymeacoffee.com/3rr0r303YT" target="_blank" rel="noopener" class="btn btn-secondary">Buy me a coffee</a>
     </div>
 
     <footer>
-      <p>Open Source Community Release | Licensed under GNU General Public License v3.0</p>
+      <p>Community release &middot; GNU General Public License v3.0</p>
     </footer>
   </div>
 
